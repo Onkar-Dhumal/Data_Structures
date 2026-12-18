@@ -1,0 +1,115 @@
+
+#include<iostream>
+using namespace std;
+
+#pragma pack(1)
+struct node
+{
+    int data;
+    struct node *next;
+
+};
+
+typedef struct node NODE;
+typedef struct node* PNODE;
+
+#pragma pack(1)
+class SinglyLL
+{
+    public:
+        PNODE frist;
+        int iCount;
+
+        SinglyLL()
+        {
+            cout<<"Object of Sigly LL is created Successfully \n";
+            frist = NULL;
+            iCount = 0;
+        }
+
+        void InsertFrist(int iNo)
+        {
+            PNODE newn = new NODE;
+
+            newn->data = iNo;
+            newn->next = NULL;
+
+            if(frist == NULL)
+            {
+                frist = newn;
+            }
+            else
+            {
+                newn->next = frist;
+                frist = newn;
+            }
+            iCount++;
+        }
+
+        void InsertLast(int iNo)
+        {
+            PNODE newn = new NODE;
+
+            newn->data = iNo;
+            newn->next = NULL;
+
+            if(frist == NULL)
+            {
+                frist = newn;
+            }
+            else
+            {
+                
+            }
+            iCount++;
+        }
+
+        void InsertAtPos(int iNo, int iPos)
+        {
+            
+        }
+
+        void DeleteFrist()
+        {
+            
+        }
+
+        void DeleteLast()
+        {
+            
+        }
+
+        void DeleteAtPos(int iPos)
+        {
+            
+        }
+
+        void Display()
+        {
+
+        }
+
+        int Count()
+        {
+            return iCount;
+        }
+
+};
+
+int main ()
+{
+    SinglyLL obj;
+    int iRet = 0;
+    
+    obj.InsertFrist(51);
+    obj.InsertFrist(21);
+    obj.InsertFrist(11);
+    
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Numbers of nodes are : "<<iRet<<endl;
+
+
+    return 0;
+}
